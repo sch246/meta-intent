@@ -26,15 +26,19 @@ These are the questions an operation must resolve, not mandatory document-produc
 
 A package normally has one `STATE.md`, with direct links to any required supporting material. Semantic derivation may be arbitrarily deep, but required reading should not become a chain of documents. Use existing README sections, scripts, provider documentation or state-owned detail when they already own the needed information. A link must identify what it supplies and when to use it.
 
+When improving an existing map or investigating repeated maintenance friction, use the [maintenance review route](maintenance-review.md): start from a real operation, follow the guidance the operator actually loads, and distinguish missing meaning, a defective tool, a stale instruction and missing evidence before choosing a repair. It includes partial-install recovery and incompatible-target examples; it is not a prerequisite for an ordinary local fix.
+
 Include the information the actual project needs:
 
 - **Desired effects and why:** product direction, retained capabilities, user-visible details that define correctness, acceptance observations, relevant exclusions and unresolved choices. Trace derived capabilities to the higher-order purpose, attribution and applicable scope; reality feedback is one possible basis, not the only one.
 - **Present conditions and resources:** how to inspect the target, find necessary inputs and dependencies, and distinguish supported, missing and incompatible capabilities. A historical tested version is evidence, not an implicit permanent version restriction.
 - **An executable route:** concrete entry commands or direct procedural references, necessary ordering, configuration inputs, adaptation choices and the relevant verification. Explain conditions that make a step necessary or obsolete. A map cannot delegate all installation knowledge to an absent or unusable LOCK.
 - **Composition and removal:** which package supplies each required effect, which shared target changes support it, other current consumers, how installed contributions are recognized, and what removal must preserve. Receipt files and source markers provide evidence with stated scope; they do not independently decide ownership or authorize deletion.
-- **Evidence and uncertainty:** where consequential user choices and checked lessons came from, what has actually been installed or observed, and what still needs investigation. Keep historical deployment facts attributable instead of presenting them as timeless current status.
+- **Evidence and uncertainty:** direct routes to consequential user choices and checked lessons, and how to investigate conditions that change the operation. Keep actual deployments, observed implementation gaps and task progress in their evidence or working records; translate useful learning into reusable guidance rather than copying the record into STATE.
 
 These are content needs, not a fixed heading schema or a requirement for duplicated fields. Natural-language STATE owns product meaning. Machine-readable fields should serve a real discovery or validation consumer; do not maintain a second hand-written copy of revision, acceptance or deployment facts without a reason and a synchronization method.
+
+Before changing a package map, distinguish the user's requested effect, a reusable condition or operation, and an observation about one implementation. The first two can refine STATE; the last belongs in LOG or a disposable work record unless it teaches a reusable route. A target/current comparison or a queue of coupling to remove is not an installation map. Optional cooperation between features is not evidence that either requires the other. Inspect and adapt implementation dependencies without promoting them into user requirements.
 
 When wording admits materially different observable outcomes, use a small distinguishing scenario before treating one interpretation as confirmed. For persistent UI state, identify whose state it is and which transitions preserve it: “keep the sidebar open across sessions” leaves global persistence and per-session restoration unresolved. Investigate repository facts directly and recover existing user decisions before asking. A focused [grill-me interview](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md), with one consequential question and a recommendation at a time, can help; neither an installed skill nor an exhaustive interview is required. Continue independent authorized work. Put the confirmed behavior and distinguishing acceptance in the owning map, with attribution when it matters again.
 
@@ -47,6 +51,8 @@ For a new installation, discover the package, inspect the target and composition
 For an implementation defect under materially unchanged conditions and intent, repair the realization and perform focused verification. Several defects may form one logical repair episode. A LOG, STATE revision, LOCK or separate commit per diagnostic step is not required.
 
 For a materially incompatible target, follow the user's clean-reconstruction policy: preserve needed data and comparison evidence, establish the clean latest target, inspect its capabilities, align applicable STATE, then synthesize fresh changes. Do not merge, rebase, translate or patch forward old customization merely because it exists. Historical realizations explain prior effects without becoming implementation inputs or constraints on the replacement.
+
+A supplied installer's version guard limits use of that installer; it does not by itself limit the desired effect to that version. Preserve the guard until a replacement route is verified. For partial operations, recover what each affected contribution actually changed before retrying or removing it; [the recovery route](maintenance-review.md#recover-a-partial-operation) distinguishes completion, retention and scoped reversal without assuming rollback or a universal transaction.
 
 Refinement must remain usable on both the new target and the previously accepted version. The realizations need not be identical; each difference must follow clarification or improvement of the original intent and make the result better without an obvious regression. Version-specific routes may differ while preserving the applicable effect. Report unsupported or untested branches honestly.
 
@@ -82,6 +88,14 @@ LOCK digests prove identity, not truth, sufficiency, authorship or authority. Re
 
 Historical Phase A case 002 was partial. Neither that old result nor present documentation demonstrates current cross-session learning. `META-015` remains unproved until a named, non-empty set of cold-session recurrence cases shows attributable recovery, correct duplicate/recurrence classification and actual later consumption without user-directed LOG selection. Do not infer a universal model limitation from one historical experiment.
 
+## Tests and maintenance authority
+
+Confirmed user intent belongs in the installation map, including the conditions and observable effects an operator must preserve. Do not routinely turn each clarification or repair into a product-behavior test suite. Model-written expectations can become a second authority that resists adaptation; agreement among code, tests and STATE does not establish that an interpretation came from the user. When a test conflicts with clarified intent, correct or remove the test rather than weakening the map to make it pass.
+
+Retain focused checks for independently grounded external contracts and mechanical invariants where they detect useful failures: protocol encodings, authenticated message structure, platform path rules, artifact compatibility, and data-integrity checks are examples. Their authority comes from the applicable specification or stated invariant, not from an assertion existing. A plugin's own UI, route choice, service choreography or snapshot is not an external contract merely because a test calls it one. Remove superseded behavior suites and their unused fixtures and runner entries within the authorized scope; preserve useful contract assertions when a file mixes both kinds.
+
+Verification serves the current uncertainty, not Agent reassurance or a test-count target. Respect the user's scope; cheap static/build checks and a concise manual observation can be sufficient. Retained tests do not run automatically on every change and do not become acceptance of user meaning. Frozen protocol tests remain realization evidence and are not rewritten as part of ordinary plugin-test cleanup. [The maintenance-authority clarification](../logs/2026-09-08-tests-and-maintenance-authority.md) records this distinction.
+
 ## Protocol and verification
 
 `IP-4` covers realization lifecycle above. `IP-5` keeps protocol meaning versioned and referencable. `IP-6` keeps structural evidence, semantic review and user acceptance distinct.
@@ -95,6 +109,8 @@ For changes to current maps, verify references, consistency, authority attributi
 ```sh
 node locks/protocol-0.2/bin/validate.mjs .
 ```
+
+Use that validator for packages selecting 0.2. A local map with absent `STATE.json` or an explicit unselected protocol is reviewed for its actual guidance and references; missing protocol serialization alone does not justify adding bindings or claiming conformance. The [review route](maintenance-review.md#establish-the-actual-package) explains how to distinguish current maps from frozen examples and realization inputs.
 
 When working on validator behavior, run its focused suite:
 
@@ -111,6 +127,23 @@ This repository supplies the map and protocol artifacts; it has no application s
 For a current-meaning change, edit this STATE and any directly affected entry guidance. Preserve the actual source in `logs/` only when it has continuing decision value; select that record in `state/STATE.json.logs`, advance the STATE revision and keep status honest. Existing protocol identity, digest and accepted bundles remain unchanged unless a separate protocol adoption is the authorized task. A factual or procedural correction need not manufacture a new realization.
 
 Run the structural validator above, check changed references and `git diff --check`, and review the diff against the source decision. Commit the intended files together when committing is authorized. Before an authorized push, inspect the configured remote and upstream movement; publish reviewed commits without overwriting unrelated changes. A rejected non-fast-forward push requires investigation, not forced replacement. Publication preserves the documentation and does not establish runtime or user acceptance.
+
+### Carry the meaning into each Agent entry
+
+An Agent must encounter the purpose and information-role distinction before editing, not only after following an optional provenance link. [The current entry template](agent-entry.md) supplies that compact guidance; it is maintained here and does not replace the package's own STATE. [The bootstrap correction](../logs/2026-09-06-bootstrap-role-clarity.md) records why a locator alone proved insufficient.
+
+When creating an intent package or repairing a missing or stale shared entry, refresh its host-root AGENTS.md from this template. Inspect its local instructions and preserve their task-specific guidance. An ordinary implementation repair does not require entry synchronization when the entry is unaffected. From a checked-out meta-intent repository, select package roots explicitly:
+
+```sh
+node sync-agent-entry.mjs /absolute/package-root /absolute/another-package-root
+node sync-agent-entry.mjs --check /absolute/package-root /absolute/another-package-root
+```
+
+The command discovers standalone `state/STATE.md` or embedded `.intent/state/STATE.md`, supplies relative map links, and replaces only its marked entry block. It refuses ambiguous maps/markers, symlinked entry files and frozen `locks/` targets. It does not discover or update every checkout automatically, remove local guidance, adopt a protocol or claim conformance. Review retained local rules for contradictions; a generated block cannot resolve their meaning by itself. Re-run after moving a package or the canonical checkout so locators remain accurate.
+
+When a corrected rule still fails in practice, follow the affected task beyond AGENTS into its active skills, README procedures and scripts. Entry synchronization checks only the managed block; a later-loaded workflow can reintroduce an obsolete rule. Repair that workflow at its owner within existing authority, preserving its useful operational constraints. The [package investigation](../logs/2026-09-08-package-maintenance-review.md) records this failure with an installed plugin-maintenance skill.
+
+This current guidance also applies when initializing from a frozen protocol template: refresh the new package's entry after copying, without modifying the frozen source. Accepted protocol identity, topology and bound bytes remain unchanged. New entry wording alone does not prove cold-Agent behavior; inspect what the Agent encounters and report the actual evidence for that claim.
 
 ## Observable acceptance
 
