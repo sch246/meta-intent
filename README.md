@@ -1,5 +1,7 @@
 # meta-intent
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](https://github.com/the-shop/mitnc/blob/main/LICENSE)
+
 Maintain an executable installation map as user needs, upstream software and environments change. The map helps an Agent create, adapt, repair and remove a project's contribution without depending on the originating conversation or carrying old implementation debt forward.
 
 Start with [STATE.md](state/STATE.md). It explains what a useful map contains, how to act on current conditions, how feedback improves it, and which decisions belong to the user. The first map can be incomplete: authorized development and user feedback supply the conditions and details needed for the next operation.
